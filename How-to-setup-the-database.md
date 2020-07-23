@@ -8,4 +8,16 @@
 
 - From pgAdmin, first launch pgAdmin. It should open as a browser window. Create your master password, then click the button to "Add New Server". You can name it whatever you want, I would do something like "Local Machine" or "My Computer". Under the Connection tab, fill in `localhost` for the Host name/address field. Then click save. This will connect pgAdmin to the PostgreSQL server you setup in step 2. To create the database, expand your servers list until you see Databases. Right-click this, then press Create > Database. Call it `grocerez`. Press save. Next, right click the computer name that you decided on earlier. This time, press Create > Login/Group Role. This should bring up a dialog, where you can input the username as Name under the general tab, and the password under the Definition tab. When you save, Chrome will show an alert that your password has been exposed, but I don't think you need to worry about that. Finally, we have to give this new user access to the `grocerez` database. Right click on the database, then press Properties at the bottom. Under the Security tab, the top table should be called Privileges. Press the little + button on the top right of this table. Select your username from the Grantee dropdown, then click in the Privileges box and select ALL. Press save.
 
-4. TODO
+4. Checkout the appropriate branch on Git. Right now, the `db-config-file` branch has all of the necessary commits, but these should be merged into master soon. To copy a branch from the remote repository, run `git checkout origin db-config-file`, then `git checkout -b db-config-file`. Alternatively, if you just want to wait until the changes are on master, you can run `git pull origin master`.
+
+5. Now open a terminal, activate your virtual environment if you have one, then cd into `backend/db`.
+
+6. Next, run `python manage_db.py db upgrade`. It should print a message telling you to fill in the `db_password` file, so do that. In the `backend/db` folder, a file called `db_password` has been created. Replace the first line, which says `<dev password>`, with the password you set for the database user in step 3. You can fill in the production password later, but it should be posted in the Discord eventually.
+
+7. Run `python manage_db.py db upgrade` again. This time, it will create a `db_username` file. Fill that in as well.
+
+8. Now, set the environment to development. In Bash, you can do this with `export FLASK_ENV='development'`. In Command Prompt, you can run `set FLASK_ENV='development'`. If you are using PowerShell, I believe it's something like `$env:FLASK_ENV='development'`.
+
+9. Now, for the last time, run `python manage_db.py db upgrade`. To check if this command ran successfully, open either pgAdmin or psql. In pgAdmin, expand the `grocerez` database, and it should have created tables for item, name, and store. In psql, run `\dt` to show these tables.
+
+10. All done! You now have the database setup. Please keep in mind that this only sets up the right schema/shape for the database, but you'll have to populate it with data later. If you have any issues, feel free to send a message in the stack-overflow channel of the Discord.
